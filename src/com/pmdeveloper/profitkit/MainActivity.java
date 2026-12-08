@@ -206,8 +206,11 @@ public class MainActivity extends Activity {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         TextView tv = new TextView(this);
-        tv.setText(label); tv.setTextColor(theme.muted); tv.setTextSize(11f);
-        col.addView(tv); col.addView(et);
+        tv.setText(label); tv.setTextColor(theme.muted); tv.setTextSize(11.5f);
+        col.addView(tv);
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-1, -2);
+        elp.topMargin = dp(4);
+        col.addView(et, elp);
         return col;
     }
 
@@ -216,8 +219,9 @@ public class MainActivity extends Activity {
         et.setText(def);
         et.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         et.setTextColor(theme.ink); et.setTextSize(14f);
-        et.setBackground(theme.pillDrawable(this, false));
-        et.setPadding(dp(10), dp(7), dp(10), dp(7));
+        et.setBackground(theme.inputBoxDrawable(this));
+        et.setPadding(dp(10), dp(9), dp(10), dp(9));
+        et.setMinimumHeight(dp(42));
         et.setSingleLine(true);
         et.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
